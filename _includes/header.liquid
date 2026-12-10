@@ -21,14 +21,16 @@
 
       <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list flex-nowrap">
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}">
-              Home
-              {% if page.permalink == '/' -%}
-                <span class="sr-only">(current)</span>
-              {%- endif %}
-            </a>
-          </li>
+          {% assign home_sections = 'Bio,News,Papers' | split: ',' %}
+          {% assign section_base = '' %}
+          {% unless page.permalink == '/' %}
+            {% assign section_base = '/' | relative_url %}
+          {% endunless %}
+          {% for section in home_sections %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ section_base }}#{{ section | downcase }}">{{ section }}</a>
+            </li>
+          {% endfor %}
 
           {% assign sorted_pages = site.pages | sort: 'nav_order' %}
           {% for p in sorted_pages %}
@@ -55,3 +57,14 @@
     </div>
   </nav>
 </header>
+
+<script>
+  const sectionMenu = document.getElementById('navbarNav');
+  const sectionMenuToggle = document.querySelector('[data-nav-toggle="navbarNav"]');
+
+  sectionMenu.addEventListener('click', (event) => {
+    if (event.target.closest('a[href^="#"]') && sectionMenuToggle.getAttribute('aria-expanded') === 'true') {
+      sectionMenuToggle.click();
+    }
+  });
+</script>

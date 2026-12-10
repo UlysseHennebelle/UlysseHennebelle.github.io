@@ -3,6 +3,7 @@ layout: page
 title: News
 permalink: /news/
 nav: false
+redirect: "/#news"
 ---
 
-{% include news.liquid %}
+[Go to News]({{ "/" | relative_url }}#news).

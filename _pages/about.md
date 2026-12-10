@@ -1,8 +1,7 @@
 ---
 layout: about
-title: Home
+title: Bio
 permalink: /
-subtitle: <a href="https://tech.cornell.edu/">Cornell Tech</a> | <a href="https://www.cornell.edu/">Cornell University</a>
 
 profile:
   align: right
@@ -16,15 +15,17 @@ social: false
 
 announcements:
   enabled: true
-  scrollable: false
-  limit: 5
 
 latest_posts:
   enabled: false
 ---
 
-I am a third-year PhD student in Operations Research at Cornell Tech advised by [Omar El Housni](https://elhousni.orie.cornell.edu/). I obtained a BS from [École polytechnique](https://www.polytechnique.edu/).
+I am a third-year PhD student in Operations Research at [Cornell Tech](https://tech.cornell.edu/) advised by [Omar El Housni](https://elhousni.orie.cornell.edu/).
 
-My work concerns online decision-making, optimization under uncertainty, approximation algorithms, and assortment optimization.
+I broadly work on decision-making under uncertainty and approximation algorithms. My main line of work is on assortment optimization for matching platforms.
+
+I obtained a BS from [École polytechnique](https://www.polytechnique.edu/).
+
+
 
 Feel free to reach out to me at uh34 at cornell dot edu.

@@ -1,17 +1,21 @@
 ---
 layout: default
 ---
+<style>
+  #bio,
+  #news,
+  #papers {
+    scroll-margin-top: 5rem;
+  }
+
+  .publications ol.bibliography li .author > em {
+    border-bottom: 0;
+  }
+</style>
+
 <div class="post">
   <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    <h1 class="post-title" id="bio">{{ page.title }}</h1>
   </header>
 
   <article>
@@ -36,10 +40,20 @@ layout: default
     <div class="clearfix">{{ content }}</div>
 
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      <section aria-labelledby="news">
+        <h2 id="news">News</h2>
+        {% include news.liquid %}
+      </section>
     {% endif %}
+
+    <section class="publications" aria-labelledby="papers">
+      <h2 id="papers">Papers</h2>
+
+      <h3>Published</h3>
+      {% bibliography --group_by none --query @*[status=published] %}
+
+      <h3>Working Papers</h3>
+      {% bibliography --group_by none --query @*[status=work_in_progress] %}
+    </section>
   </article>
 </div>
